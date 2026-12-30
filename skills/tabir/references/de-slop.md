@@ -10,7 +10,7 @@ Apply **100%** of these rules across all modes (`elf-core`, `elf-light`, and `el
 | :--- | :--- | :--- |
 | **No Oxford (serial) comma** | `red, blue, and green` | `red, blue and green` |
 | **No em dash (`—`), double hyphen (`--`), or clause-splicing en dash (`–`)** | `It works fast—even on old laptops.` | `It works fast, even on old laptops.` or `It works fast (even on old laptops).` or split into two sentences |
-| **No semicolons (`;`)** | `The test failed; we reran it.` | `The test failed. We reran it.` or `The test failed, so we reran it.` |
+| **No semicolons (`;`) in prose** *(preserve verbatim inside multi-source academic parenthetical citations like `(Warren et al., 2008; Zhou et al., 2021)`)* | `The test failed; we reran it.` | `The test failed. We reran it.` or `The test failed, so we reran it.` |
 | **No dramatic colon reveals** | `The best part: it works offline.` | `The best part is that it works offline.` or `It also works offline.` |
 | **Straight ASCII quotes only** | `“hello” ‘world’` | `"hello" 'world'` |
 | **No invisible Unicode characters** | `\u200b`, `\u200c`, `\u200d`, `\ufeff`, `\u2060`, `\u2009`, `\u202f`, `\u00a0` | Strip completely or replace narrow/non-breaking spaces with regular ASCII space |

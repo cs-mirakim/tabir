@@ -2,9 +2,21 @@
 """Deterministic lint checker for Tabir rewritten text.
 
 Zero external dependencies (Python 3 stdlib only).
-Checks hard Stage 1 violations (punctuation, invisible Unicode, AI artifacts,
-Tier 1 banned AI vocabulary, mechanical openers) and reports warnings
-(potential Oxford commas and low sentence-length burstiness).
+Checks hard Stage 1 violations:
+  - Banned punctuation (em/en dashes, double hyphens, prose semicolons with
+    automatic exemption for standard multi-source academic parenthetical citations
+    such as "(Warren et al., 2008; Zhou et al., 2021)")
+  - Curly/smart quotes
+  - Invisible Unicode / non-ASCII space characters
+  - AI citation / tracking artifacts
+  - Tier 1 banned AI vocabulary & roundabout copulas
+  - Mechanical sentence openers
+  - Structural/rhetorical AI clichés (trailing -ing puffery, binary contrasts,
+    throat-clearing openers & fake-profound endings)
+
+Reports warnings for:
+  - Heuristic Oxford (serial) comma patterns
+  - Low sentence-length burstiness (std dev < 3.5 across 4+ sentences)
 
 Usage:
     python lint_check.py path/to/file.txt
@@ -137,9 +149,38 @@ MECHANICAL_OPENERS: list[str] = [
     "nonetheless",
 ]
 
+STRUCTURAL_CLICHES: list[tuple[str, str]] = [
+    (
+        r",\s+(?:highlighting|underscoring|ensuring|fostering|showcasing|emphasizing|reflecting)\b",
+        "Trailing present-participle (-ing) puffery tail",
+    ),
+    (
+        r"\bnot just\b[^.!?]{1,60}\bbut\b",
+        "Binary contrast / negative parallelism ('not just ... but')",
+    ),
+    (
+        r"\bnot only\b[^.!?]{1,60}\bbut also\b",
+        "Binary contrast / negative parallelism ('not only ... but also')",
+    ),
+    (
+        r"\bfar from being\b",
+        "Rhetorical contrast cliché ('far from being')",
+    ),
+    (
+        r"\bhere's the thing\b|\blet me be clear\b|\bwhat nobody tells you\b|\bin today's fast-paced\b|\bonly time will tell\b|\bmarks a pivotal\b|\bstands as a testament\b|\bonly through sustained\b",
+        "Throat-clearing opener or fake-profound cliché",
+    ),
+]
+
 AI_ARTIFACTS_RE = re.compile(
     r"\b(?:oaicite|contentReference|turn\d+search\d+|utm_source|utm_medium)\b",
     re.IGNORECASE,
+)
+
+# Parenthetical span matching standard academic multi-source citations (APA/Harvard/etc.)
+# e.g., "(Warren et al., 2008; Zhou et al., 2021)" or "(Bino et al., 2019; Australian Museum, n.d.)"
+CITATION_PAREN_RE = re.compile(
+    r"\((?=[^()]*?(?:\b(?:19|20)\d{2}[a-z]?\b|\bn\.d\.))[^()]*;[^()]*\)"
 )
 
 # Heuristic Oxford comma detector: "...word, word, and/or word"
@@ -161,15 +202,24 @@ def _snippet(text: str, start: int, end: int, pad: int = 24) -> str:
     return text[left:right].replace("\n", " ").strip()
 
 
+def _citation_spans(text: str) -> list[tuple[int, int]]:
+    return [(m.start(), m.end()) for m in CITATION_PAREN_RE.finditer(text)]
+
+
+def _in_spans(pos: int, spans: list[tuple[int, int]]) -> bool:
+    return any(start <= pos < end for start, end in spans)
+
+
 def analyze_text(text: str) -> dict[str, Any]:
     errors: list[dict[str, Any]] = []
     warnings: list[dict[str, Any]] = []
+    cit_spans = _citation_spans(text)
+    exempt_semicolons = 0
 
     # 1. Punctuation checks
     for char, label in [
         ("\u2014", "em dash (—)"),
         ("\u2013", "en dash (–)"),
-        (";", "semicolon (;)"),
     ]:
         for m in re.finditer(re.escape(char), text):
             errors.append(
@@ -182,7 +232,22 @@ def analyze_text(text: str) -> dict[str, Any]:
                 }
             )
 
-    # Double hyphens (skip standalone markdown horizontal rules '---' or table separators)
+    # Semicolons: flag prose semicolons, exempt multi-source academic parenthetical citations
+    for m in re.finditer(";", text):
+        if _in_spans(m.start(), cit_spans):
+            exempt_semicolons += 1
+            continue
+        errors.append(
+            {
+                "type": "punctuation",
+                "rule": "Banned semicolon (;) in prose",
+                "line": _line_number(text, m.start()),
+                "match": m.group(0),
+                "context": _snippet(text, m.start(), m.end()),
+            }
+        )
+
+    # Double hyphens (skip markdown horizontal rules '---' or table separators)
     for m in re.finditer(r"(?<!-)(--)(?!-)", text):
         errors.append(
             {
@@ -263,7 +328,20 @@ def analyze_text(text: str) -> dict[str, Any]:
                 }
             )
 
-    # 7. Heuristic Oxford comma warning
+    # 7. Structural & rhetorical AI clichés
+    for regex_str, rule_desc in STRUCTURAL_CLICHES:
+        for m in re.finditer(regex_str, text, re.IGNORECASE):
+            errors.append(
+                {
+                    "type": "structure",
+                    "rule": rule_desc,
+                    "line": _line_number(text, m.start()),
+                    "match": m.group(0).strip(),
+                    "context": _snippet(text, m.start(), m.end()),
+                }
+            )
+
+    # 8. Heuristic Oxford comma warning
     for m in OXFORD_COMMA_RE.finditer(text):
         warnings.append(
             {
@@ -275,7 +353,7 @@ def analyze_text(text: str) -> dict[str, Any]:
             }
         )
 
-    # 8. Sentence length & burstiness stats
+    # 9. Sentence length & burstiness stats
     cleaned_for_sentences = " ".join(text.split())
     raw_sentences = (
         [s.strip() for s in SENTENCE_SPLIT_RE.split(cleaned_for_sentences) if s.strip()]
@@ -292,6 +370,7 @@ def analyze_text(text: str) -> dict[str, Any]:
         "max_sentence_words": max(lengths) if lengths else 0,
         "mean_sentence_words": round(sum(lengths) / len(lengths), 2) if lengths else 0.0,
         "stddev_sentence_words": 0.0,
+        "exempt_citation_semicolons": exempt_semicolons,
     }
     if len(lengths) >= 2:
         mean = sum(lengths) / len(lengths)
@@ -330,7 +409,8 @@ def _print_report(result: dict[str, Any]) -> None:
         f"Sentences: {stats['sentence_count']} | Words: {stats['word_count']} | "
         f"Length min/mean/max: {stats['min_sentence_words']}/"
         f"{stats['mean_sentence_words']}/{stats['max_sentence_words']} | "
-        f"Burstiness (stddev): {stats['stddev_sentence_words']}"
+        f"Burstiness (stddev): {stats['stddev_sentence_words']} | "
+        f"Exempt APA citation ';': {stats['exempt_citation_semicolons']}"
     )
     print(f"Errors: {result['error_count']} | Warnings: {result['warning_count']}")
 
