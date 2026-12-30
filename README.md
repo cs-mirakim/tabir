@@ -61,8 +61,30 @@ tabir help
 
 Tabir runs a concise **two-stage rewrite** directly from one standalone `SKILL.md`:
 
-- **Stage 1 (Global De-Slop — 100%):** Strips Oxford commas, em/en dashes, prose semicolons (preserving `;` inside multi-source academic parenthetical citations), curly quotes, invisible Unicode, Tier 1 AI words, mechanical openers, roundabout copulas, adverb crutches, trailing `-ing` puffery, binary contrasts and flat LLM cadence.
-- **Stage 2 (Sparse, Randomized ELF Low-Impact Variation):** Leaves 30%–50% of sentences completely standard while introducing subtle, register-aware local variations (Categories A–E) characteristic of proficient non-native English writers, keeping every sentence clear on the first read.
+- **Stage 1 (Global De-Slop — 100%):** Strips Oxford commas, em/en dashes, prose semicolons (preserving `;` inside multi-source academic parenthetical citations), curly quotes, invisible Unicode, excess LLM vocabulary (Kobak et al., 2025), mechanical openers, diplomatic over-hedging, dense abstract nominalizations (`-tion/-ment/-ity` noun clusters), roundabout copulas, trailing `-ing` puffery, binary contrasts, uniform `- Bold Label:` bullet lists and punchy blog-style rewrite phrasing. It also breaks the original paragraph skeleton so text is not a 1-to-1 paraphrase, while preserving length contrast (burstiness) across short and multi-clause academic sentences.
+- **Stage 2 (Consistent, Randomized ELF Low-Impact Variation):** Leaves 30%–40% of sentences completely standard while spreading subtle, register-aware local variations (Categories A–E) evenly across every paragraph (no 3+ consecutive standard sentences), keeping every sentence clear on the first read.
+
+---
+
+## Realistic Expectations & Iterative Workflow
+
+Be honest with yourself on the first pass — no single prompt can guarantee an identical score on every document type. Scores depend heavily on **genre, document format and how rigid the original AI outline is**:
+
+| Document Type | Typical First-Pass Range | Why |
+|---|---|---|
+| **Empirical science / data-heavy prose** | **~25% – 45%** | Concrete facts, numbers, species names and citations naturally lower predictability |
+| **Technical / project reports** | **~45% – 60%** | Short prose total (~1,500–2,000 words), tables/code padding and `- Bold Label:` bullet templates |
+| **Abstract policy / ethics essays** | **~65% – 85%** | Highly predictable topic phrasing (*"AI in education"*) and rigid textbook outlines |
+
+### What to Do If the First Pass Is Still High
+
+Do **not** blindly re-run the whole document from scratch. Instead:
+
+1. **Share your AI detection report (PDF or screenshot)** back with your AI agent.
+2. Ask the agent to rewrite **only the highlighted sections** while keeping all passing (unhighlighted) paragraphs verbatim and continuing to apply Tabir rules.
+3. For stubborn paragraphs (such as *Conclusions*, *Recommendations* or *Limitations*), ask the agent to rebuild the paragraph order from your own point of view instead of echoing the original outline.
+
+> **Note:** Asking your agent to fix a document based on a report **only edits that document** — your installed `SKILL.md` file stays completely unchanged unless you explicitly ask to modify it or re-pull an update from GitHub.
 
 ---
 

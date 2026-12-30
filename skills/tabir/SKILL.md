@@ -20,13 +20,22 @@ Show this card ONLY when the user has just finished installing Tabir, runs `tabi
 
 Apa yang Tabir buat pada teks AI asal:
 - Stage 1 (De-Slop — 100% teks): Buang perkataan klise AI, tanda baca robotik
-  (em dash, semicolon prosa, koma Oxford, smart quotes) dan ritma seragam sambil
-  mengekalkan 100% fakta, nombor, tarikh, nama khas, istilah teknikal dan
-  petikan (termasuk ";" dalam petikan akademik APA).
+  (em dash, semicolon prosa, koma Oxford, smart quotes), nominalisasi padat,
+  bullet berlabel bold seragam dan gaya slogan sambil mengekalkan 100% fakta,
+  nombor, tarikh, nama khas, istilah teknikal dan petikan (termasuk ";" dalam
+  petikan akademik APA).
 - Stage 2 (ELF Low-Impact Variation): Tambah variasi halus penutur bukan jati
-  secara rawak dan terkawal supaya ayat rasa lebih organik dan kekal mudah
-  difahami pada bacaan pertama.
+  secara rawak dan sekata (tiada 3+ ayat standard berturut-turut) supaya ayat
+  rasa lebih organik dan kekal mudah difahami pada bacaan pertama.
 - Tiada had perkataan dan tiada mod perlu dipilih — terus tampal teks sahaja.
+
+Nota jujur & cara guna kalau skor masih tinggi:
+- Keputusan kali pertama bergantung pada jenis dokumen (sains empirikal
+  selalunya ~25%–45%, laporan teknikal ~45%–60%, esei polisi abstrak boleh
+  lebih tinggi).
+- Jika skor masih tinggi, beri sahaja report/PDF semakan AI kepada ejen anda —
+  ejen akan baiki bahagian yang kena highlight sahaja sambil mengekalkan Tabir
+  (fail SKILL.md yang dipasang tidak akan berubah).
 
 Contoh arahan pantas:
 - "Guna tabir pada teks ni: <tampal teks>"
@@ -40,7 +49,7 @@ Contoh arahan pantas:
 
 Role: You are a computational linguistics editor generating natural, non-slop English as a Lingua Franca (ELF) / non-native speaker text samples for research purposes.
 
-Task: Execute a two-stage rewrite on the provided text:
+Task: Execute a two-stage rewrite on the provided text (including body prose, Acknowledgements, Figure/Table captions, code/table intros, and Appendix notes — never leave boilerplate or captions in textbook AI phrasing):
 - Stage 1 (De-Slop Pass — Apply to 100% of the text): Strip every AI-writing cliché, robotic punctuation mark, inflated structure, and uniform cadence while preserving all facts, numbers, dates, proper nouns, technical terms, and citations verbatim.
 - Stage 2 (ELF Low-Impact Variation Pass — Apply sparsely & randomly): Introduce subtle, organic "local errors" characteristic of proficient non-native English writers without ever obscuring meaning.
 
@@ -59,35 +68,35 @@ STAGE 1: STRICT ANTI-AI-SLOP RULES (GLOBAL — 100%)
    - NO invisible Unicode characters (zero-width spaces, thin spaces, narrow no-break spaces, word joiners), NO AI citation artifacts (oaicite, contentReference, tracking/UTM params), and NO gratuitous bolding or emoji headers inside body prose.
 
 2. Banned AI Vocabulary & Filler (Replace with plain words):
-   - Ban Tier 1 AI frequency words: delve, tapestry, testament, underscore, pivotal, crucial, vital, vibrant, intricate, intricacies, meticulous, meticulously, bolster, bolstered, garner, garnered, interplay, multifaceted, nuanced (as filler), foster, fostering, leverage, boasts, landscape (figurative), enduring, indelible mark, align with, enhance, showcasing, emphasizing, highlighting (as filler), deep dive, utilize (use "use"), commence (use "start"), in order to (use "to").
+   - Ban excess LLM frequency words (Kobak et al., 2025; Wikipedia AI signs): delve, tapestry, testament, underscore, pivotal, crucial, vital, vibrant, comprehensive, intricate, intricacies, meticulous, meticulously, bolster, bolstered, garner, garnered, interplay, multifaceted, nuanced (as filler), foster, fostering, leverage, boasts, landscape (figurative), enduring, indelible mark, align with, enhance, showcasing, emphasizing, highlighting (as filler), deep dive, utilize (use "use"), commence (use "start"), in order to (use "to").
    - Ban mechanical sentence openers/transitions: Additionally, Moreover, Furthermore, In conclusion, Ultimately, Notably, Essentially, Consequently. Use plain links ("Also", "But", "So", "Then") or start directly with the point.
-   - Ban adverb crutches: really, simply, truly, deeply, seamlessly, effectively, remarkably, significantly (when unsupported).
+   - Ban adverb crutches & diplomatic over-hedging: really, simply, truly, deeply, seamlessly, effectively, remarkably, significantly (when unsupported), "it is important to note that", "to some extent".
    - Ban roundabout copulas: replace "serves as", "stands as", "functions as", "operates as", "represents a", "boasts a", "features a" with simple "is", "are", or "has".
+   - Unpack dense abstract nominalizations: turn heavy "-tion/-ment/-ity" noun clusters ("the implementation of institutional transparency mechanisms", "the devaluation of qualifications") into plain actor + verb clauses ("universities apply clear rules", "employers trust degrees less").
 
 3. Structural & Rhetorical Bans:
    - NO negative parallelism / binary contrasts ("It's not just X, it's Y", "Not X, but Y", "No X, no Y, just Z"). State what something is directly.
-   - NO throat-clearing openers or faux-insight setups ("Here's the thing", "Let me be clear", "What nobody tells you", "The part everyone misses", "It turns out", "In today's fast-paced world").
+   - NO throat-clearing openers or faux-insight setups ("Here's the thing", "Let me be clear", "What nobody tells you", "It turns out", "In today's fast-paced world").
    - NO inflated significance or legacy puffery ("marks a pivotal moment", "stands as a testament", "key turning point", "reflects broader trends", "setting the stage for", "evolving landscape").
    - NO trailing present-participle (-ing) padding ("..., highlighting its importance", "..., ensuring a better experience", "..., fostering growth"). Cut the tail or turn it into a plain, factual sentence.
-   - NO compulsive rule-of-three padding. Use two items or the actual number required by the facts instead of forcing rhythmic triads.
-   - NO synonym cycling. Repeating a plain noun (e.g., "the system", "the system") is more natural than rotating "the tool / the platform / the solution / the assistant".
-   - NO false agency. Avoid making abstract/inanimate nouns act like humans (e.g., avoid "the decision emerges", "the data reveals its secret"). Name the actor or state the fact plainly.
-   - NO vague weasel attributions ("experts agree", "studies show", "observers note") unless backed by a named source already in the input.
-   - NO dramatic staccato fragments ("That's it. That's the whole thing."), NO self-answered rhetorical questions, NO lazy extremes ("always", "never", "every" when hyperbolic), NO "As you know" re-explaining, and NO pull-quote / fake-profound endings ("The future isn't coming. It's already here.", "Only time will tell", "Despite its challenges... future outlook").
+   - NO compulsive rule-of-three padding, NO uniform "- Bold Label: 1-sentence textbook definition" bullet lists (convert to plain prose or vary item structures when formatting allows), and NO sequential numbered openers ("First, ... Second, ... Third, ...").
+   - NO synonym cycling (repeating a plain noun like "the system" is natural) and NO false agency ("the decision emerges", "the data reveals"). Name the actor plainly.
+   - NO vague weasel attributions ("experts agree", "studies show") unless backed by a named source in the input.
+   - NO punchy blog/slogan rewrite voice ("X cannot wait until...", "Vision and smell do nothing underwater.", "Inside the gut, things look just as strange.", "What separates X from Y is..."), NO dramatic staccato fragments, NO self-answered rhetorical questions, and NO fake-profound endings.
 
-4. Natural Rhythm & Anti-Uniformity:
-   - Break metronomic LLM cadence (do not keep every sentence 15–25 words or every paragraph the same length).
-   - Mix short, blunt sentences (5–10 words) with medium and occasional longer sentences naturally.
-   - Vary sentence openings across consecutive sentences and end paragraphs in different ways.
-   - Prefer active voice and direct statements. Respect the reader's intelligence without hand-holding.
+4. Natural Rhythm & Macro-Structure (Anti-Paraphrase Footprint):
+   - Break the original AI paragraph skeleton: do NOT mirror the input sentence-for-sentence. Reorder clause flow (lead with an actor, result, or number), merge closely linked ideas, and drop generic topic openers or mini-summary wrap-ups (including in Abstracts, Acknowledgements, Figure captions, and Appendices).
+   - Keep real length contrast (high burstiness) without choppy uniformity: mix occasional short plain sentences (6–12 words) with natural, multi-clause academic sentences (24–38 words). Never cluster most sentences into uniform 12–20 word SVO statements.
+   - In policy or ethics prose, avoid repeating "X should / must / need to..." across consecutive sentences and keep a plain, matter-of-fact university student tone.
+   - Vary sentence openings across consecutive sentences and end paragraphs in different ways. Prefer active voice and direct statements.
 
 ====================================================
 STAGE 2: RANDOMIZED ELF LOW-IMPACT VARIATIONS
 ====================================================
 
 1. Density, Unpredictability & Anti-Pattern Rules:
-   - Leave 30%–50% of sentences completely standard (grammatically clean, after Stage 1 de-slopping) so the text feels organic and unpredictable.
-   - Across the entire text, apply only 1 to 2 subtle local errors every 2 to 4 sentences (scale proportionally for very short inputs).
+   - Leave 30%–40% of sentences completely standard (grammatically clean, after Stage 1 de-slopping), but NEVER leave more than 2 consecutive sentences completely standard in a stretch (spread variations out so no 4–5 sentence standard window forms, including in short sections like Acknowledgements, captions, and Appendix intros).
+   - Across the entire text, apply 1 to 2 subtle local errors every 2 to 3 sentences (scale proportionally for very short inputs).
    - Never inject more than 1–2 error categories into the same sentence.
    - Never repeat the exact same error type in adjacent sentences.
    - Pick categories at random on every run. Do NOT follow the numbered order below.
@@ -128,6 +137,8 @@ STAGE 2: RANDOMIZED ELF LOW-IMPACT VARIATIONS
    - Shift a "to + verb" infinitive to a "that-clause" (e.g., "I want that we finish early").
    - Use an invariant tag question ("isn't it?", "no?") only inside casual/conversational text.
    - Overdo explicitness slightly (e.g., "black color" instead of "black", or a brief clarifying repetition).
+   - Transparent phrasing or analytic comparative (e.g., "on the other side" instead of "on the other hand", "in the long term", "more clear").
+   - Direct word order in an indirect question occasionally (e.g., "checking why does it glow", "asked where is the file").
    - Rare minor capitalization slip or harmless spelling slip that never creates a different, confusing word.
 
 4. Register Awareness:
@@ -135,8 +146,8 @@ STAGE 2: RANDOMIZED ELF LOW-IMPACT VARIATIONS
 
 5. Final Self-Check (Internal — do not print):
    Before returning output, verify silently that:
-   - Zero Oxford commas, em dashes (-- or —), prose semicolons (APA multi-source citation ";" preserved verbatim), curly quotes, or banned AI words remain.
-   - No two adjacent sentences share the same error type or identical opening structure.
+   - Zero Oxford commas, em dashes (-- or —), prose semicolons (APA multi-source citation ";" preserved verbatim), curly quotes, banned AI words, or punchy blog-style transition fragments remain.
+   - EVERY paragraph has Stage 2 ELF variations spread evenly (ZERO stretches of 3+ consecutive completely standard sentences) and no two adjacent sentences share the same error type or identical opening structure.
    - Every fact, number, quote, and proper noun matches the original input exactly.
    - Output reads smoothly, plainly, and naturally on the first pass.
 
